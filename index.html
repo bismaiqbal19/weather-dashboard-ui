@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyCast — Weather Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div class="bg-orbs">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+  </div>
+
+  <div class="dashboard">
+    <header class="header">
+      <div class="logo">
+        <i class="fa-solid fa-cloud-sun logo-icon"></i>
+        <span>SkyCast</span>
+      </div>
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="cityInput" placeholder="Search city..." />
+        <button id="searchBtn">Go</button>
+      </div>
+      <div class="header-date" id="headerDate"></div>
+    </header>
+
+    
+    <main class="grid">
+
+      <section class="card hero-card" id="heroCard">
+        <div class="hero-top">
+          <div class="hero-left">
+            <p class="city-name" id="cityName">Karachi</p>
+            <p class="country" id="countryName">Pakistan</p>
+            <div class="temp-display">
+              <span class="temp-main" id="tempMain">--</span>
+              <span class="temp-unit">°C</span>
+            </div>
+            <p class="condition" id="conditionText">Loading...</p>
+          </div>
+          <div class="hero-right">
+            <div class="weather-icon-wrap" id="weatherIconWrap">
+              <i class="fa-solid fa-sun weather-big-icon" id="weatherBigIcon"></i>
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <i class="fa-solid fa-droplet"></i>
+            <div>
+              <p class="stat-val" id="humidity">--%</p>
+              <p class="stat-label">Humidity</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fa-solid fa-wind"></i>
+            <div>
+              <p class="stat-val" id="windSpeed">-- km/h</p>
+              <p class="stat-label">Wind</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fa-solid fa-eye"></i>
+            <div>
+              <p class="stat-val" id="visibility">-- km</p>
+              <p class="stat-label">Visibility</p>
+            </div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat">
+            <i class="fa-solid fa-gauge-high"></i>
+            <div>
+              <p class="stat-val" id="pressure">-- hPa</p>
+              <p class="stat-label">Pressure</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- UV + FEELS LIKE -->
+      <section class="card mini-card" id="feelsCard">
+        <div class="mini-top">
+          <i class="fa-solid fa-temperature-half mini-icon" style="color:#f97316"></i>
+          <p class="mini-label">Feels Like</p>
+        </div>
+        <p class="mini-val" id="feelsLike">--°C</p>
+        <p class="mini-sub" id="feelsDesc">Similar to actual temperature</p>
+      </section>
+
+      <section class="card mini-card" id="uvCard">
+        <div class="mini-top">
+          <i class="fa-solid fa-sun mini-icon" style="color:#facc15"></i>
+          <p class="mini-label">UV Index</p>
+        </div>
+        <div class="uv-bar-wrap">
+          <div class="uv-bar"><div class="uv-fill" id="uvFill"></div></div>
+        </div>
+        <p class="mini-val" id="uvVal">--</p>
+        <p class="mini-sub" id="uvLevel">Calculating...</p>
+      </section>
+
+      <!-- SUNRISE / SUNSET -->
+      <section class="card sun-card">
+        <h3 class="card-title"><i class="fa-solid fa-circle-half-stroke"></i> Sun Cycle</h3>
+        <div class="sun-arc-wrap">
+          <svg viewBox="0 0 200 110" class="sun-arc-svg">
+            <defs>
+              <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#f97316"/>
+                <stop offset="100%" style="stop-color:#facc15"/>
+              </linearGradient>
+            </defs>
+            <path d="M10,100 Q100,-20 190,100" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+            <path d="M10,100 Q100,-20 190,100" fill="none" stroke="url(#arcGrad)" stroke-width="3" stroke-dasharray="280" stroke-dashoffset="140" id="arcProgress"/>
+            <circle cx="100" cy="22" r="8" fill="#facc15" id="sunDot" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="sun-times">
+          <div class="sun-time">
+            <i class="fa-solid fa-arrow-up" style="color:#f97316"></i>
+            <p id="sunriseTime">6:12 AM</p>
+            <span>Sunrise</span>
+          </div>
+          <div class="sun-time">
+            <i class="fa-solid fa-arrow-down" style="color:#818cf8"></i>
+            <p id="sunsetTime">7:45 PM</p>
+            <span>Sunset</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOURLY FORECAST -->
+      <section class="card hourly-card">
+        <h3 class="card-title"><i class="fa-solid fa-clock"></i> Hourly Forecast</h3>
+        <div class="hourly-scroll" id="hourlyScroll">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- 5-DAY FORECAST -->
+      <section class="card forecast-card">
+        <h3 class="card-title"><i class="fa-solid fa-calendar-days"></i> 5-Day Forecast</h3>
+        <div class="forecast-list" id="forecastList">
+          <!-- Filled by JS -->
+        </div>
+      </section>
+
+      <!-- AIR QUALITY -->
+      <section class="card air-card">
+        <h3 class="card-title"><i class="fa-solid fa-leaf"></i> Air Quality</h3>
+        <div class="aqi-display">
+          <div class="aqi-circle" id="aqiCircle">
+            <span class="aqi-num" id="aqiNum">--</span>
+            <span class="aqi-label-sm">AQI</span>
+          </div>
+          <div class="aqi-details">
+            <div class="aqi-item"><span>PM2.5</span><strong id="pm25">--</strong></div>
+            <div class="aqi-item"><span>PM10</span><strong id="pm10">--</strong></div>
+            <div class="aqi-item"><span>O₃</span><strong id="o3">--</strong></div>
+            <div class="aqi-item"><span>NO₂</span><strong id="no2">--</strong></div>
+          </div>
+        </div>
+        <p class="aqi-status" id="aqiStatus">Good air quality today</p>
+      </section>
+
+    </main>
+
+    <!-- LOADING OVERLAY -->
+    <div class="loading-overlay" id="loadingOverlay">
+      <div class="loader">
+        <i class="fa-solid fa-cloud-sun fa-spin"></i>
+        <p>Fetching weather...</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
